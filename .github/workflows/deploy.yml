@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Dependabot auto-merges use GITHUB_TOKEN, and GitHub doesn't start
+  # workflows from GITHUB_TOKEN pushes, so merged dependency bumps never
+  # trigger the push deploy above. A weekly rebuild ships them anyway.
+  schedule:
+    - cron: "0 9 * * 1" # Mondays 09:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -16,6 +21,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          # Full history so the footer's path-limited `git log` can find the
+          # last content commit (a depth-1 clone only sees the tip commit).
+          fetch-depth: 0
 
       - name: Install, build, and upload your site
         uses: withastro/action@v6

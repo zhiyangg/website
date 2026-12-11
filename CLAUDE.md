@@ -84,12 +84,12 @@ Consistency matters — this is a portfolio. Match these exactly.
 - **Current location uses a permanent tooltip; past locations use click popups.** The current tooltip is hidden while any popup is open (`popupopen`/`popupclose`) so the two never stack.
 - **A `MutationObserver` on `<html>`'s class** re-sets the tile URL and re-renders marker icons on theme change — Leaflet tiles/icons can't use CSS variables, so this is how dark mode reaches them.
 - **Marker hit area (28px) is larger than the visible dot** for touch tap targets; the anchor is centered so alignment holds.
-- **Footer "Last updated" runs `git log` at build time** with a `new Date()` fallback — it reflects the last commit date, by design.
+- **Footer "Last updated" runs `git log -- src public` at build time** with a `new Date()` fallback — it reflects the last *content* commit, so Dependabot bumps don't change it. Needs full history: `deploy.yml` checks out with `fetch-depth: 0`.
 - **Leaflet popup/tooltip are restyled in `global.css`** for both themes to match the site; the stock white Leaflet styles are intentionally overridden.
 
 ## Deploy / CI
 
-- Push to `main` → **`deploy.yml`** builds via `withastro/action` and deploys to **GitHub Pages**.
+- Push to `main` → **`deploy.yml`** builds via `withastro/action` and deploys to **GitHub Pages**. It also runs **weekly (Mon 09:00 UTC)**, because Dependabot auto-merges are made with `GITHUB_TOKEN`, which doesn't trigger workflows — without the cron, merged bumps never deploy.
 - **`ci.yml`** type-checks + builds on every PR and push (gate for auto-merge).
 - **Dependabot** patch/minor updates auto-merge after CI passes; majors are manual.
 - `astro.config.mjs` sets `site: "https://zhiyangchen.dev"` (needed for canonical/OG/sitemap absolute URLs). Sitemap excludes `/404`.
