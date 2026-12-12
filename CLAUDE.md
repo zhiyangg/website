@@ -41,7 +41,7 @@ src/
     experience.ts      current + previous[] roles (typed). CONTENT LIVES HERE.
     locations.ts       Map pins: office name/role/lat/lng/current. CONTENT LIVES HERE.
   styles/global.css    Tailwind import, @theme tokens, dot-grid bg, Leaflet tooltip/popup restyling
-  assets/              icons/ (svg, imported ?raw) and logos/ (png, via astro:assets <Image>)
+  assets/              icons/ (svg, imported ?raw), logos/ (png, via astro:assets <Image>), fonts/ (CJK name subset + OFL.txt)
 public/                favicon.png, og.jpg, robots.txt (static, served as-is)
 ```
 
@@ -59,7 +59,7 @@ Consistency matters — this is a portfolio. Match these exactly.
 - Muted text (headings, meta, dates): `text-stone-400 dark:text-stone-500`. Summaries: `text-stone-600 dark:text-stone-300`.
 - Map markers (hardcoded in `Map.astro`): current `#4f46e5` light / `#a5b4fc` dark; past `#a8a29e`; ring `#ffffff` light / `#1c1917` dark.
 
-**Typography** — default Tailwind sans stack. The one exception: the Chinese name (陈治洋) uses **Noto Serif SC** via `font-cjk`, loaded from Google Fonts in `Layout.astro` as a 3-glyph `text=` subset, letter-spaced with `tracking-[0.3em]`. If the Chinese name ever changes, update the URL-encoded `text=` parameter too.
+**Typography** — default Tailwind sans stack. The one exception: the Chinese name (陈治洋) uses **Noto Serif SC** via `font-cjk`, letter-spaced with `tracking-[0.3em]`. It's **self-hosted** as a 3-glyph subset (`src/assets/fonts/noto-serif-sc-name.woff2`, ~1.7 KB, OFL license alongside) declared by `@font-face` in `global.css`; Vite inlines it into the CSS as a data URI (under its 4 KB limit), so there's no font request and no Google Fonts dependency. If the Chinese name ever changes, regenerate the subset: `curl -A "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/130 Safari/537.36" "https://fonts.googleapis.com/css2?family=Noto+Serif+SC&text=<URL-encoded name>"` (the full User-Agent matters — a short one gets `format('truetype')` instead of woff2), download the `fonts.gstatic.com/l/font?kit=…` URL from the response over the woff2, and copy its `unicode-range` into the `@font-face`.
 - Name (h1): `text-3xl font-semibold tracking-tight sm:text-4xl`.
 - Section headings: `text-xs font-medium uppercase tracking-wide` + muted color.
 - Entry title (h3): `font-medium`. Summary: `text-sm leading-relaxed`. Meta/date/tech: `text-xs`.
