@@ -45,7 +45,9 @@ body {
 	background-image: radial-gradient(circle, rgb(245 245 244 / 0.06) 1px, transparent 1px);
 }
 
-.leaflet-control-attribution {
+/* Leaflet's stylesheet loads after this one, so an override with equal
+   specificity loses. Scoping to the map's id makes these win in any order. */
+#gta-map .leaflet-control-attribution {
 	background: transparent;
 	border: none;
 	box-shadow: none;
@@ -55,10 +57,9 @@ body {
 	color: rgb(168 162 158 / 0.55);
 }
 
-.leaflet-control-attribution a {
+#gta-map .leaflet-control-attribution a {
 	color: inherit;
 }
-
 
 .leaflet-tooltip.location-tooltip {
 	border-radius: 0.5rem;
@@ -84,39 +85,47 @@ body {
 
 /* Past-location popups (bindPopup) ship with Leaflet's stock white styles;
    restyle them to match the location tooltip in both themes. */
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
+#gta-map .leaflet-popup-content-wrapper,
+#gta-map .leaflet-popup-tip {
 	background: #fdfdfc;
 	color: #292524;
 	box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
 }
 
-.leaflet-popup-content-wrapper {
+#gta-map .leaflet-popup-content-wrapper {
 	border-radius: 0.5rem;
 	border: 1px solid #e7e5e4;
 }
 
-.leaflet-popup-content {
+#gta-map .leaflet-popup-content {
 	font-family: inherit;
 	font-size: 0.75rem;
 	line-height: 1.35;
 	margin: 8px 26px 8px 12px;
 }
 
-.leaflet-container a.leaflet-popup-close-button {
+#gta-map a.leaflet-popup-close-button {
 	color: #a8a29e;
 }
 
-.dark .leaflet-popup-content-wrapper,
-.dark .leaflet-popup-tip {
+#gta-map a.leaflet-popup-close-button:hover {
+	color: #57534e;
+}
+
+.dark #gta-map .leaflet-popup-content-wrapper,
+.dark #gta-map .leaflet-popup-tip {
 	background: #292524;
 	color: #f5f5f4;
 }
 
-.dark .leaflet-popup-content-wrapper {
+.dark #gta-map .leaflet-popup-content-wrapper {
 	border-color: #44403c;
 }
 
-.dark .leaflet-container a.leaflet-popup-close-button {
+.dark #gta-map a.leaflet-popup-close-button {
 	color: #78716c;
+}
+
+.dark #gta-map a.leaflet-popup-close-button:hover {
+	color: #d6d3d1;
 }

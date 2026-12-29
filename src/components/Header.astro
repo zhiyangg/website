@@ -1,10 +1,11 @@
 ---
+import { current } from "../data/experience";
 import githubIcon from "../assets/icons/github.svg?raw";
 import linkedinIcon from "../assets/icons/linkedin.svg?raw";
 import emailIcon from "../assets/icons/email.svg?raw";
 
 const chineseName = "陈治洋";
-const role = "Software Development Engineer 2 @ AMD";
+const role = `${current.title} @ ${current.company}`;
 
 const socials = [
 	{ label: "GitHub", href: "https://github.com/zhiyangg", icon: githubIcon },
@@ -26,7 +27,7 @@ const socials = [
 		{socials.map((social) => (
 			<a
 				href={social.href}
-				target="_blank"
+				target={social.href.startsWith("mailto:") ? undefined : "_blank"}
 				rel="noopener noreferrer"
 				aria-label={social.label}
 				class="h-5 w-5 text-stone-400 transition hover:text-stone-600 dark:text-stone-500 dark:hover:text-stone-300 [&>svg]:h-full [&>svg]:w-full"

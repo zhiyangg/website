@@ -18,6 +18,7 @@ Live at [zhiyangchen.dev](https://zhiyangchen.dev)
 
 ```sh
 npm install
+cp .env.example .env   # then set PUBLIC_CARTO_API_KEY (used for the map tiles)
 npm run dev      # dev server
 npm run build    # production build → dist/
 npm run preview  # preview the production build

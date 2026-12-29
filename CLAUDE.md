@@ -45,7 +45,7 @@ src/
 public/                favicon.png, og.jpg, robots.txt (static, served as-is)
 ```
 
-**To update content** (the common future edit): add/adjust a role in `data/experience.ts`; add/move a map pin in `data/locations.ts`. No component changes needed.
+**To update content** (the common future edit): add/adjust a role in `data/experience.ts`; add/move a map pin in `data/locations.ts`. No component changes needed: the header, meta description, JSON-LD and current pin's role read `current` from `experience.ts`. The exception is `public/og.jpg`, an image with the title drawn into it.
 
 ## Design system
 
@@ -92,4 +92,5 @@ Consistency matters — this is a portfolio. Match these exactly.
 - Push to `main` → **`deploy.yml`** builds via `withastro/action` and deploys to **GitHub Pages**. It also runs **weekly (Mon 09:00 UTC)**, because Dependabot auto-merges are made with `GITHUB_TOKEN`, which doesn't trigger workflows — without the cron, merged bumps never deploy.
 - **`ci.yml`** type-checks + builds on every PR and push (gate for auto-merge).
 - **Dependabot** patch/minor updates auto-merge after CI passes; majors are manual.
+- `deploy.yml` passes the `PUBLIC_CARTO_API_KEY` repository secret to the build.
 - `astro.config.mjs` sets `site: "https://zhiyangchen.dev"` (needed for canonical/OG/sitemap absolute URLs). Sitemap excludes `/404`.

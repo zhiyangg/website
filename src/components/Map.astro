@@ -95,6 +95,10 @@ import { locations } from "../data/locations";
 
 	const markers = locations.map((loc) => {
 		const marker = L.marker([loc.lat, loc.lng], { icon: makeIcon(loc.current) }).addTo(map);
+		// Pins are focusable buttons with no text, so name them for screen
+		// readers. Not Leaflet's `title` option: its native hover hint would
+		// stack on the tooltip and popups.
+		marker.getElement()?.setAttribute("aria-label", `${loc.name}, ${loc.role}`);
 		if (loc.current) {
 			marker.bindTooltip(`<strong>${loc.name}</strong><br/>${loc.role}`, {
 				permanent: true,

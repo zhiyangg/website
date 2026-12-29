@@ -1,3 +1,5 @@
+import { current } from "./experience";
+
 export type OfficeLocation = {
 	name: string;
 	role: string;
@@ -11,7 +13,7 @@ export const locations: OfficeLocation[] = [
 	// are in different buildings, hence the two nearby pins.
 	{
 		name: "AMD — Markham",
-		role: "Software Development Engineer 2",
+		role: current.title,
 		lat: 43.8349051,
 		lng: -79.324215,
 		current: true,

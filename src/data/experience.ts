@@ -12,13 +12,17 @@ export type Experience = {
 	companyLink: string;
 };
 
-export const current: Experience = {
+// The header, page description, structured data and current map pin read from
+// this, so a job change is made here. (public/og.jpg is an image: redo it by hand.)
+export const current: Experience & { focus: string } = {
 	title: "Software Development Engineer 2",
 	company: "AMD",
 	date: "June 2026 - Present",
 	summary:
 		"Builds and maintains test automation for AMD GPU driver validation, expanding coverage across new hardware platforms.",
 	technologies: ["C++", "Python", "PowerShell"],
+	// Finishes the page description: "…, working on <focus>."
+	focus: "GPU driver validation and automation",
 	logo: amdIcon,
 	companyLink: "https://www.amd.com",
 };

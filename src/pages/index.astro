@@ -5,10 +5,10 @@ import Experience from "../components/Experience.astro";
 import Education from "../components/Education.astro";
 import Map from "../components/Map.astro";
 import Footer from "../components/Footer.astro";
+import { current } from "../data/experience";
 
 const title = "Zhi Yang Chen";
-const description =
-	"Personal site of Zhi Yang Chen — Software Development Engineer 2 at AMD, working on GPU driver validation and automation.";
+const description = `Personal site of Zhi Yang Chen — ${current.title} at ${current.company}, working on ${current.focus}.`;
 const ogImage = new URL("/og.jpg", Astro.site);
 
 // Structured data so name searches can surface role, employer, and profiles.
@@ -18,11 +18,11 @@ const jsonLd = {
 	name: "Zhi Yang Chen",
 	alternateName: "陈治洋",
 	url: Astro.site,
-	jobTitle: "Software Development Engineer 2",
+	jobTitle: current.title,
 	worksFor: {
 		"@type": "Organization",
-		name: "AMD",
-		url: "https://www.amd.com",
+		name: current.company,
+		url: current.companyLink,
 	},
 	alumniOf: {
 		"@type": "CollegeOrUniversity",
