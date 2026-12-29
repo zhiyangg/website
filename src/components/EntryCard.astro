@@ -20,12 +20,14 @@ interface Props {
 	label?: string;
 	labelClass?: string;
 	class?: string;
+	// Map pin to highlight while this entry is hovered or focused (see Map.astro).
+	pinId?: string;
 }
 
-const { href, logo, logoWidth, logoHeight, title, subtitle, date, summary, technologies, label, labelClass, class: className } = Astro.props;
+const { href, logo, logoWidth, logoHeight, title, subtitle, date, summary, technologies, label, labelClass, class: className, pinId } = Astro.props;
 ---
 
-<article class:list={["flex items-start gap-4", className]}>
+<article class:list={["flex items-start gap-4", className]} data-pin={pinId}>
 	<a href={href} target="_blank" rel="noopener noreferrer" aria-label={subtitle} class="shrink-0">
 		<Image
 			src={logo}

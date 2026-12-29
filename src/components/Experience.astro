@@ -13,6 +13,7 @@ const entries = [{ ...current, label: "Currently" }, ...previous.map((p) => ({ .
 			const showLabel = i === 0 || entries[i - 1].label !== entry.label;
 			return (
 				<EntryCard
+					pinId={entry.id}
 					href={entry.companyLink}
 					logo={entry.logo}
 					logoWidth={80}

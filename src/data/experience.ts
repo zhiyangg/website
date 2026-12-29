@@ -1,8 +1,10 @@
 import type { ImageMetadata } from "astro";
+import type { PinId } from "./locations";
 import amdIcon from "../assets/logos/amd-icon.png";
 import scotiabankIcon from "../assets/logos/scotiabank-icon.png";
 
 export type Experience = {
+	id: PinId;
 	title: string;
 	company: string;
 	date: string;
@@ -15,6 +17,7 @@ export type Experience = {
 // The header, page description, structured data and current map pin read from
 // this, so a job change is made here. (public/og.jpg is an image: redo it by hand.)
 export const current: Experience & { focus: string } = {
+	id: "amd-sde2",
 	title: "Software Development Engineer 2",
 	company: "AMD",
 	date: "June 2026 - Present",
@@ -29,6 +32,7 @@ export const current: Experience & { focus: string } = {
 
 export const previous: Experience[] = [
 	{
+		id: "scotiabank",
 		title: "Global Wholesale Operations Research Student",
 		company: "Scotiabank",
 		date: "Sep 2025 - Apr 2026",
@@ -39,6 +43,7 @@ export const previous: Experience[] = [
 		companyLink: "https://www.scotiabank.com/ca/en/",
 	},
 	{
+		id: "amd-intern",
 		title: "GPU Graphics Driver Validation & Debug Engineer Intern",
 		company: "AMD",
 		date: "May 2024 - Aug 2025",

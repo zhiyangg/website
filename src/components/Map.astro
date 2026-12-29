@@ -128,6 +128,25 @@ import { locations } from "../data/locations";
 		attributeFilter: ["class"],
 	});
 
+	// Hovering or keyboard-focusing an experience entry highlights its pin.
+	const highlight = (id?: string) => {
+		markers.forEach(({ marker, loc }) => marker.getElement()?.classList.toggle("pin-active", loc.id === id));
+		const marker = markers.find(({ loc }) => loc.id === id)?.marker;
+		// The current pin has a tooltip rather than a popup, so just clear
+		// any open popup to bring that tooltip back.
+		if (marker?.getPopup()) marker.openPopup();
+		else map.closePopup();
+	};
+
+	document.querySelectorAll<HTMLElement>("[data-pin]").forEach((entry) => {
+		const id = entry.dataset.pin!;
+		// Mouse only: on touch, "hover" fires while scrolling past.
+		entry.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && highlight(id));
+		entry.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && highlight());
+		entry.addEventListener("focusin", (e) => (e.target as Element).matches(":focus-visible") && highlight(id));
+		entry.addEventListener("focusout", (e) => !entry.contains(e.relatedTarget as Node) && highlight());
+	});
+
 	if (markers.length) {
 		map.fitBounds(L.featureGroup(markers.map(({ marker }) => marker)).getBounds(), {
 			paddingTopLeft: [32, 60],
@@ -137,6 +156,10 @@ import { locations } from "../data/locations";
 </script>
 
 <style>
+	:global(#gta-map .pin-active > span > span) {
+		transform: scale(1.6);
+	}
+
 	:global(.dark .leaflet-control-attribution) {
 		background: rgba(12, 10, 9, 0.85) !important;
 		color: rgb(120 113 108 / 0.8) !important;

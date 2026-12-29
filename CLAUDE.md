@@ -45,7 +45,7 @@ src/
 public/                favicon.png, og.jpg, robots.txt (static, served as-is)
 ```
 
-**To update content** (the common future edit): add/adjust a role in `data/experience.ts`; add/move a map pin in `data/locations.ts`. No component changes needed: the header, meta description, JSON-LD and current pin's role read `current` from `experience.ts`. The exception is `public/og.jpg`, an image with the title drawn into it.
+**To update content** (the common future edit): add/adjust a role in `data/experience.ts`; add/move a map pin in `data/locations.ts`. A role and its pin share an `id` (`PinId` in `locations.ts`). No component changes needed: the header, meta description, JSON-LD and current pin's role read `current` from `experience.ts`. The exception is `public/og.jpg`, an image with the title drawn into it.
 
 ## Design system
 
